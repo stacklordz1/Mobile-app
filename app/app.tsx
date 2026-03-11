@@ -1,0 +1,17 @@
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+
+export default function Index() {
+  const router = useRouter();
+  const isAuth = false;
+
+  useEffect(() => {
+    if (!isAuth) {
+      router.replace('/(auth)/login');
+    } else {
+      router.replace('/(tabs)');
+    }
+  });
+
+//   return null;
+}
